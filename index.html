@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Философия тесті</title>
+<meta name="description" content="320 сұрақтан тұратын философия тесті: жауап бірден тексеріледі, қателер қайталауға сақталады.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Философия тесті">
+<meta property="og:description" content="320 сұрақтан тұратын философия тесті: жауап бірден тексеріледі, қателер қайталауға сақталады.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d5b69'/%3E%3Ctext x='16' y='23.5' font-size='20' text-anchor='middle' fill='white' font-family='Georgia,serif'%3E%D0%A4%3C/text%3E%3C/svg%3E">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column. Start screen = four study modes; test screen = one question card with instant feedback; result = score plus a review of mistakes. */
+:root {
+  --bg: #f1f5f6;
+  --surface: #ffffff;
+  --fg: #15262c;
+  --muted: #5b6d75;
+  --line: #d3dde1;
+  --accent: #0d5b69;
+  --accent-fg: #ffffff;
+  --accent-soft: #e0eff2;
+  --good: #176f45;
+  --good-bg: #e1f2e8;
+  --bad: #b02a22;
+  --bad-bg: #fbe7e5;
+  --warn: #7c5200;
+  --warn-bg: #fcefd2;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Literata", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e191e;
+    --surface: #15252c;
+    --fg: #e5eef1;
+    --muted: #93a7af;
+    --line: #2a3e46;
+    --accent: #62c4d3;
+    --accent-fg: #06262c;
+    --accent-soft: #173842;
+    --good: #66d194;
+    --good-bg: #123626;
+    --bad: #ff8d84;
+    --bad-bg: #3b1b19;
+    --warn: #f0c566;
+    --warn-bg: #382c10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e191e;
+  --surface: #15252c;
+  --fg: #e5eef1;
+  --muted: #93a7af;
+  --line: #2a3e46;
+  --accent: #62c4d3;
+  --accent-fg: #06262c;
+  --accent-soft: #173842;
+  --good: #66d194;
+  --good-bg: #123626;
+  --bad: #ff8d84;
+  --bad-bg: #3b1b19;
+  --warn: #f0c566;
+  --warn-bg: #382c10;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 var(--font-ui);
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 7vw, 42px); line-height: 1.12; }
+h2 { font-size: 22px; line-height: 1.25; }
+p { margin: 0; }
+.lead { color: var(--muted); margin-top: 10px; max-width: 52ch; }
+.author { margin-top: 8px; font-size: 18px; font-weight: 500; color: var(--accent); }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* start */
+.modes { display: grid; gap: 10px; margin-top: 28px; }
+.modewrap { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; }
+.modewrap:has(input[name="mode"]:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.modewrap:has(input[name="mode"]:disabled) { opacity: .55; }
+.modewrap:has(input[name="mode"]:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mode { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 14px; align-items: start; position: relative; cursor: pointer; padding: 14px 16px; }
+.mode input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.mode::before {
+  content: ""; grid-row: 1 / span 2; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--surface);
+}
+.mode:has(input:checked)::before { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 5px, var(--surface) 6px); }
+.mode:has(input:disabled) { cursor: not-allowed; }
+.mode-title { font-weight: 600; }
+.mode-desc { color: var(--muted); font-size: 14px; }
+.range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 14px 52px; margin-top: -4px; font-size: 14px; }
+.range label { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.range input[type="number"] {
+  width: 5.5em; font: inherit; font-variant-numeric: tabular-nums; color: var(--fg); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 8px;
+}
+.range .check { gap: 6px; }
+.range input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px; }
+.range .count { margin-left: auto; font-variant-numeric: tabular-nums; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  border-radius: 10px; border: 1.5px solid var(--accent); padding: 12px 22px; font-weight: 600;
+  background: var(--accent); color: var(--accent-fg);
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { background: var(--accent-soft); filter: none; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.fine { color: var(--muted); font-size: 13px; margin-top: 18px; }
+
+/* test */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.link { background: none; border: 0; padding: 6px 0; color: var(--muted); cursor: pointer; font-size: 14px; }
+.link:hover { color: var(--fg); text-decoration: underline; }
+.tally { display: flex; gap: 14px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.tally b { font-weight: 600; }
+.tally .g b { color: var(--good); }
+.tally .r b { color: var(--bad); }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.card { margin-top: 16px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 20px 18px 18px; }
+.qmeta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .04em; text-transform: uppercase; }
+.qtext { font-family: var(--font-display); font-size: clamp(19px, 4.6vw, 23px); line-height: 1.4; margin: 10px 0 18px; font-weight: 500; text-wrap: pretty; overflow-wrap: anywhere; }
+.opts { display: grid; gap: 9px; }
+.opt {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%; text-align: left;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 13px; cursor: pointer;
+}
+.opt .k {
+  width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--line); display: grid; place-items: center;
+  font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.opt .t { padding-top: 2px; overflow-wrap: anywhere; }
+.opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.opt:disabled { cursor: default; color: var(--fg); }
+.opt.good { border-color: var(--good); background: var(--good-bg); }
+.opt.good .k { border-color: var(--good); background: var(--good); color: var(--surface); }
+.opt.bad { border-color: var(--bad); background: var(--bad-bg); }
+.opt.bad .k { border-color: var(--bad); background: var(--bad); color: var(--surface); }
+.opt.dim { opacity: .62; }
+.fb { margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 15px; overflow-wrap: anywhere; }
+.fb.good { background: var(--good-bg); color: var(--good); }
+.fb.bad { background: var(--bad-bg); color: var(--bad); }
+.fb strong { font-weight: 600; }
+.fb .ans { color: var(--fg); }
+.note { margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-size: 14px; background: var(--accent-soft); color: var(--fg); overflow-wrap: anywhere; }
+.note.w { background: var(--warn-bg); }
+.note .lbl { display: inline-block; margin-right: 8px; font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+.note.w .lbl { color: var(--warn); }
+.next-row { display: flex; justify-content: flex-end; margin-top: 16px; }
+.kbd { color: var(--muted); font-size: 12px; margin-top: 14px; }
+
+/* result */
+.score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; }
+.score .big { font-family: var(--font-display); font-weight: 600; font-size: clamp(44px, 12vw, 68px); line-height: 1; font-variant-numeric: tabular-nums; }
+.score .pct { font-size: 22px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.review { display: grid; gap: 12px; margin-top: 14px; }
+.rv { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-wrap: anywhere; }
+.rv .n { color: var(--muted); font-size: 12px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.rv .q { font-family: var(--font-display); margin: 4px 0 10px; font-weight: 500; }
+.rv .row { font-size: 14px; display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 8px; margin-top: 4px; }
+.rv .row .lab { color: var(--muted); }
+.rv .row.bad .val { color: var(--bad); }
+.rv .row.good .val { color: var(--good); }
+.empty { margin-top: 18px; padding: 18px; border-radius: 12px; background: var(--good-bg); color: var(--good); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <section id="s-start">
+    <h1>Философия тесті</h1>
+    <p class="author">Құрал Арман</p>
+    <p class="lead">320 сұрақ. Әр сұрақта 5 жауап бар, дұрысы біреу. Жауап бірден тексеріледі.</p>
+
+    <div class="modes" role="radiogroup" aria-label="Тест түрі">
+      <div class="modewrap">
+        <label class="mode">
+          <input type="radio" name="mode" value="range" checked>
+          <span class="mode-title">Нөмір аралығы</span>
+          <span class="mode-desc">Сұрақтарды нөмірімен таңда, мысалы 1–80.</span>
+        </label>
+        <div class="range">
+          <label for="from">бастап <input id="from" type="number" inputmode="numeric" min="1" max="320" value="1"></label>
+          <label for="to">дейін <input id="to" type="number" inputmode="numeric" min="1" max="320" value="320"></label>
+          <label class="check" for="shuf"><input id="shuf" type="checkbox"> араластыру</label>
+          <span class="count" id="rcount">320 сұрақ</span>
+        </div>
+      </div>
+      <div class="modewrap">
+        <label class="mode">
+          <input type="radio" name="mode" value="r20">
+          <span class="mode-title">Кездейсоқ 20 сұрақ</span>
+          <span class="mode-desc">Жылдам жаттығу.</span>
+        </label>
+      </div>
+      <div class="modewrap">
+        <label class="mode">
+          <input type="radio" name="mode" value="r50">
+          <span class="mode-title">Кездейсоқ 50 сұрақ</span>
+          <span class="mode-desc">Ұзағырақ жаттығу.</span>
+        </label>
+      </div>
+      <div class="modewrap">
+        <label class="mode">
+          <input type="radio" name="mode" value="wrong">
+          <span class="mode-title">Қателерім</span>
+          <span class="mode-desc" id="wrong-desc">Қате жауап берген сұрақтар әлі жоқ.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="actions"><button class="btn" id="go" type="button" disabled>Бастау</button></div>
+    <p class="fine" id="load-msg">Сұрақтар жүктелуде…</p>
+    <p class="fine">Қате жауаптар осы браузерде сақталады. Дұрыс жауап бергенде сұрақ қателер тізімінен алынады.</p>
+  </section>
+
+  <section id="s-test" hidden>
+    <div class="top">
+      <button class="link" id="quit" type="button">← Шығу</button>
+      <div class="tally" aria-live="polite"><span class="g">Дұрыс <b id="t-right">0</b></span><span class="r">Қате <b id="t-wrong">0</b></span></div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="bar-i"></i></div>
+
+    <div class="card" id="card">
+      <div class="qmeta"><span id="qnum"></span><span id="qpos"></span></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div id="after" aria-live="polite"></div>
+      <div class="next-row"><button class="btn" id="next" type="button" hidden>Келесі</button></div>
+    </div>
+    <p class="kbd">Пернетақта: 1–5 жауап таңдайды, Enter келесі сұраққа өтеді.</p>
+  </section>
+
+  <section id="s-result" hidden>
+    <h2>Нәтиже</h2>
+    <div class="score"><span class="big" id="r-score"></span><span class="pct" id="r-pct"></span></div>
+    <div id="r-body"></div>
+    <div class="actions">
+      <button class="btn" id="again-wrong" type="button" hidden>Қателерді қайталау</button>
+      <button class="btn ghost" id="home" type="button">Басына оралу</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $('go').disabled = true;
+  fetch('questions.json')
+    .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(boot)
+    .catch(function () { $('load-msg').textContent = 'Сұрақтар жүктелмеді. Бетті жаңартып көріңіз.'; });
+
+  function boot(Q) {
+  var TOTAL = Q.length;
+
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var wrongSet = new Set(store.get('philtest-wrong', []));
+  function saveWrong() { store.set('philtest-wrong', Array.from(wrongSet)); }
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var screens = { start: $('s-start'), test: $('s-test'), result: $('s-result') };
+  var current = 'start';
+  function show(name) {
+    current = name;
+    for (var k in screens) screens[k].hidden = (k !== name);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- start ---------- */
+  function clamp(v) { v = parseInt(v, 10); if (isNaN(v)) return null; return Math.max(1, Math.min(TOTAL, v)); }
+  function rangeList() {
+    var a = clamp($('from').value), b = clamp($('to').value);
+    if (a === null) a = 1;
+    if (b === null) b = TOTAL;
+    if (a > b) { var t = a; a = b; b = t; }
+    return Q.filter(function (q) { return q.n >= a && q.n <= b; });
+  }
+  function plural(n) { return n + ' сұрақ'; }
+  function renderStart() {
+    $('rcount').textContent = plural(rangeList().length);
+    var n = Q.filter(function (q) { return wrongSet.has(q.n); }).length;
+    var radio = document.querySelector('input[name="mode"][value="wrong"]');
+    radio.disabled = (n === 0);
+    $('wrong-desc').textContent = n ? ('Бұрын қате жауап берген сұрақтар: ' + n + '.') : 'Қате жауап берген сұрақтар әлі жоқ.';
+    if (n === 0 && radio.checked) document.querySelector('input[name="mode"][value="range"]').checked = true;
+  }
+  $('from').addEventListener('input', renderStart);
+  $('to').addEventListener('input', renderStart);
+  [$('from'), $('to')].forEach(function (el) {
+    el.addEventListener('focus', function () { document.querySelector('input[name="mode"][value="range"]').checked = true; });
+  });
+
+  $('go').addEventListener('click', function () {
+    var mode = document.querySelector('input[name="mode"]:checked').value;
+    var list;
+    if (mode === 'range') {
+      list = rangeList();
+      if ($('shuf').checked) list = shuffle(list);
+    } else if (mode === 'r20') list = shuffle(Q).slice(0, 20);
+    else if (mode === 'r50') list = shuffle(Q).slice(0, 50);
+    else list = shuffle(Q.filter(function (q) { return wrongSet.has(q.n); }));
+    if (!list.length) return;
+    startSession(list);
+  });
+
+  /* ---------- test ---------- */
+  var S = null;
+  function startSession(list) {
+    S = {
+      items: list.map(function (q) {
+        return { q: q, opts: shuffle(q.o.map(function (t, i) { return { t: t, key: i === 0 }; })) };
+      }),
+      i: 0, right: 0, wrong: 0, log: [], answered: false
+    };
+    show('test');
+    renderQ();
+  }
+
+  function renderQ() {
+    var it = S.items[S.i], total = S.items.length;
+    S.answered = false;
+    $('qnum').textContent = '№ ' + it.q.n;
+    $('qpos').textContent = (S.i + 1) + ' / ' + total;
+    $('qtext').textContent = it.q.q;
+    $('t-right').textContent = S.right;
+    $('t-wrong').textContent = S.wrong;
+    var pct = Math.round(S.i / total * 100);
+    $('bar-i').style.width = pct + '%';
+    $('bar').setAttribute('aria-valuenow', pct);
+    var box = $('opts');
+    box.innerHTML = '';
+    it.opts.forEach(function (o, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      var k = document.createElement('span'); k.className = 'k'; k.textContent = String(idx + 1);
+      var t = document.createElement('span'); t.className = 't'; t.textContent = o.t;
+      b.appendChild(k); b.appendChild(t);
+      b.addEventListener('click', function () { choose(idx); });
+      box.appendChild(b);
+    });
+    $('after').innerHTML = '';
+    var nx = $('next');
+    nx.hidden = true;
+    nx.textContent = (S.i === total - 1) ? 'Нәтижені көру' : 'Келесі';
+  }
+
+  function choose(idx) {
+    if (S.answered) return;
+    S.answered = true;
+    var it = S.items[S.i];
+    var ok = it.opts[idx].key;
+    var keyIdx = it.opts.findIndex(function (o) { return o.key; });
+    if (ok) { S.right++; wrongSet.delete(it.q.n); } else { S.wrong++; wrongSet.add(it.q.n); S.log.push({ q: it.q, mine: it.opts[idx].t, right: it.opts[keyIdx].t }); }
+    saveWrong();
+    $('t-right').textContent = S.right;
+    $('t-wrong').textContent = S.wrong;
+
+    var btns = $('opts').children;
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === keyIdx) { btns[i].classList.add('good'); btns[i].querySelector('.k').textContent = '✓'; }
+      else if (i === idx) { btns[i].classList.add('bad'); btns[i].querySelector('.k').textContent = '✕'; }
+      else btns[i].classList.add('dim');
+    }
+
+    var after = $('after');
+    after.innerHTML = '';
+    var fb = document.createElement('div');
+    fb.className = 'fb ' + (ok ? 'good' : 'bad');
+    if (ok) fb.innerHTML = '<strong>Дұрыс.</strong>';
+    else {
+      fb.innerHTML = '<strong>Қате.</strong> Дұрыс жауап: <span class="ans"></span>';
+      fb.querySelector('.ans').textContent = it.opts[keyIdx].t;
+    }
+    after.appendChild(fb);
+    if (it.q.note) after.appendChild(noteEl(it.q.note));
+
+    var nx = $('next');
+    nx.hidden = false;
+    nx.focus({ preventScroll: true });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    nx.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function noteEl(n) {
+    var d = document.createElement('div');
+    d.className = 'note' + (n.t === 'w' ? ' w' : '');
+    var l = document.createElement('span'); l.className = 'lbl'; l.textContent = n.t === 'w' ? 'Ескерту' : 'Ескертпе';
+    var s = document.createElement('span'); s.textContent = n.s;
+    d.appendChild(l); d.appendChild(s);
+    return d;
+  }
+
+  function next() {
+    if (!S.answered) return;
+    if (S.i < S.items.length - 1) { S.i++; renderQ(); window.scrollTo(0, 0); }
+    else finish();
+  }
+  $('next').addEventListener('click', next);
+
+  $('quit').addEventListener('click', function () {
+    if (S && S.answered === false && S.i === 0 && S.right + S.wrong === 0) { goHome(); return; }
+    if ($('quit').dataset.armed === '1') { $('quit').dataset.armed = ''; $('quit').textContent = '← Шығу'; goHome(); return; }
+    $('quit').dataset.armed = '1';
+    $('quit').textContent = 'Шығу? Қайта басыңыз';
+    setTimeout(function () { $('quit').dataset.armed = ''; $('quit').textContent = '← Шығу'; }, 3000);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (current !== 'test' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && e.target.matches && e.target.matches('input, textarea')) return;
+    if (!S.answered) {
+      var n = parseInt(e.key, 10);
+      if (n >= 1 && n <= S.items[S.i].opts.length) { e.preventDefault(); choose(n - 1); }
+    } else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { e.preventDefault(); next(); }
+  });
+
+  /* ---------- result ---------- */
+  function finish() {
+    var total = S.items.length;
+    $('r-score').textContent = S.right + ' / ' + total;
+    $('r-pct').textContent = Math.round(S.right / total * 100) + '%';
+    var body = $('r-body');
+    body.innerHTML = '';
+    if (!S.log.length) {
+      var e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Барлық жауап дұрыс.';
+      body.appendChild(e);
+    } else {
+      var h = document.createElement('h2'); h.style.marginTop = '28px'; h.textContent = 'Қате жауаптар (' + S.log.length + ')';
+      body.appendChild(h);
+      var wrap = document.createElement('div'); wrap.className = 'review';
+      S.log.forEach(function (r) {
+        var c = document.createElement('div'); c.className = 'rv';
+        var n = document.createElement('div'); n.className = 'n'; n.textContent = '№ ' + r.q.n;
+        var q = document.createElement('div'); q.className = 'q'; q.textContent = r.q.q;
+        c.appendChild(n); c.appendChild(q);
+        [['bad', 'Сіздікі', r.mine], ['good', 'Дұрысы', r.right]].forEach(function (x) {
+          var row = document.createElement('div'); row.className = 'row ' + x[0];
+          var lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = x[1];
+          var val = document.createElement('span'); val.className = 'val'; val.textContent = x[2];
+          row.appendChild(lab); row.appendChild(val); c.appendChild(row);
+        });
+        if (r.q.note) c.appendChild(noteEl(r.q.note));
+        wrap.appendChild(c);
+      });
+      body.appendChild(wrap);
+    }
+    $('again-wrong').hidden = !S.log.length;
+    $('bar-i').style.width = '100%';
+    show('result');
+  }
+
+  $('again-wrong').addEventListener('click', function () {
+    var list = shuffle(S.log.map(function (r) { return r.q; }));
+    startSession(list);
+  });
+  function goHome() { renderStart(); show('start'); }
+  $('home').addEventListener('click', goHome);
+
+  renderStart();
+  $('go').disabled = false;
+  $('load-msg').hidden = true;
+  }
+})();
+</script>
+</body>
+</html>
