@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Философия тесті</title>
-<meta name="description" content="320 сұрақтан тұратын философия тесті: жауап бірден тексеріледі, қателер қайталауға сақталады.">
+<meta name="description" content="250 сұрақтан тұратын философия тесті: жауап бірден тексеріледі, қателер қайталауға сақталады.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Философия тесті">
-<meta property="og:description" content="320 сұрақтан тұратын философия тесті: жауап бірден тексеріледі, қателер қайталауға сақталады.">
+<meta property="og:description" content="250 сұрақтан тұратын философия тесті: жауап бірден тексеріледі, қателер қайталауға сақталады.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d5b69'/%3E%3Ctext x='16' y='23.5' font-size='20' text-anchor='middle' fill='white' font-family='Georgia,serif'%3E%D0%A4%3C/text%3E%3C/svg%3E">
 <style>
 :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -194,7 +194,7 @@ button:focus-visible, input:focus-visible, label:has(input:focus-visible) { outl
   <section id="s-start">
     <h1>Философия тесті</h1>
     <p class="author">Құрал Арман</p>
-    <p class="lead">320 сұрақ. Әр сұрақта 5 жауап бар, дұрысы біреу. Жауап бірден тексеріледі.</p>
+    <p class="lead">250 сұрақ. Әр сұрақта 5 жауап бар, дұрысы біреу. Жауап бірден тексеріледі.</p>
 
     <div class="modes" role="radiogroup" aria-label="Тест түрі">
       <div class="modewrap">
@@ -204,10 +204,10 @@ button:focus-visible, input:focus-visible, label:has(input:focus-visible) { outl
           <span class="mode-desc">Сұрақтарды нөмірімен таңда, мысалы 1–80.</span>
         </label>
         <div class="range">
-          <label for="from">бастап <input id="from" type="number" inputmode="numeric" min="1" max="320" value="1"></label>
-          <label for="to">дейін <input id="to" type="number" inputmode="numeric" min="1" max="320" value="320"></label>
+          <label for="from">бастап <input id="from" type="number" inputmode="numeric" min="1" max="250" value="1"></label>
+          <label for="to">дейін <input id="to" type="number" inputmode="numeric" min="1" max="250" value="250"></label>
           <label class="check" for="shuf"><input id="shuf" type="checkbox"> араластыру</label>
-          <span class="count" id="rcount">320 сұрақ</span>
+          <span class="count" id="rcount">250 сұрақ</span>
         </div>
       </div>
       <div class="modewrap">
@@ -282,8 +282,8 @@ button:focus-visible, input:focus-visible, label:has(input:focus-visible) { outl
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  var wrongSet = new Set(store.get('philtest-wrong', []));
-  function saveWrong() { store.set('philtest-wrong', Array.from(wrongSet)); }
+  var wrongSet = new Set(store.get('philtest250-wrong', []));
+  function saveWrong() { store.set('philtest250-wrong', Array.from(wrongSet)); }
 
   function shuffle(a) {
     a = a.slice();
